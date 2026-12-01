@@ -13,7 +13,7 @@ A simple REST API to create, read, update and delete users, with a small web pag
 npm install
 ```
 
-Copy `.env.example` to `.env` and set your database password:
+Open `.env` and set your database password:
 
 ```
 DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/mydb"

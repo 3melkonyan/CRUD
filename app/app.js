@@ -1,6 +1,6 @@
 import "dotenv/config";
 import express from "express";
-import userRouter from "./user.router.js";
+import userRouter from "./router/user.router.js";
 
 const server = express();
 const port = Number(process.env.PORT) || 3000;

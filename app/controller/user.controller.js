@@ -1,4 +1,4 @@
-import * as service from "./user.service.js";
+import * as service from "../service/user.service.js";
 
 // Prisma error codes
 const EMAIL_EXISTS = "P2002";
