@@ -1,57 +1,50 @@
-# CRUD project
+# CRUD Project
 
-A small REST API for users, with a simple page. You can create, read, update and delete users.
+A simple REST API to create, read, update and delete users, with a small web page.
 
-Built with Node.js, Express, Prisma and PostgreSQL.
+## Requirements
 
-## How to run
+- [Node.js](https://nodejs.org)
+- [PostgreSQL](https://www.postgresql.org/download/)
 
-You need Node.js and a running PostgreSQL server.
+## Installation
 
-1. Install the packages:
+```bash
+npm install
+```
 
-   ```
-   npm install
-   ```
+Copy `.env.example` to `.env` and set your database password:
 
-2. Copy `.env.example` to `.env` and write your own database password in it.
+```
+DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/mydb"
+PORT=3000
+```
 
-3. Create the table and the Prisma client:
+Create the table and the Prisma client:
 
-   ```
-   npx prisma migrate deploy
-   npx prisma generate
-   ```
+```bash
+npx prisma migrate deploy
+npx prisma generate
+```
 
-4. Start the server:
+## Run
 
-   ```
-   npm run dev
-   ```
+```bash
+npm run dev
+```
 
-5. Open http://localhost:3000
+Open http://localhost:3000
 
 ## API
 
-| Method | Address | What it does | Success |
-|---|---|---|---|
-| POST | `/users` | creates a user (`email`, `name`, `password`) | 201 |
-| GET | `/users` | returns all users | 200 |
-| GET | `/users/:id` | returns one user | 200 |
-| PUT | `/users/:id` | changes `email` and `name` | 200 |
-| DELETE | `/users/:id` | deletes a user | 200 |
+| Method | URL | Description |
+|--------|-----|-------------|
+| POST | /users | Create a user |
+| GET | /users | Get all users |
+| GET | /users/:id | Get one user |
+| PUT | /users/:id | Update a user |
+| DELETE | /users/:id | Delete a user |
 
-Errors come back as `{ "message": "..." }` with status 400, 404, 409 or 500.
+## Built with
 
-Passwords are stored as bcrypt hashes and are never returned by the API. There is no login, so this project is for learning only.
-
-## Files
-
-| File | Job |
-|---|---|
-| `src/index.js` | starts the server |
-| `src/user.router.js` | connects each address to a function |
-| `src/user.controller.js` | reads the request and sends the response |
-| `src/user.service.js` | works with the database |
-| `prisma/schema.prisma` | describes the database table |
-| `public/` | the page |
+Node.js, Express, Prisma, PostgreSQL, bcryptjs
